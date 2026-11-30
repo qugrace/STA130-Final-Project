@@ -356,7 +356,7 @@ q3_data |>
 
 **Is the share of renters and homeowners hit by housing unaffordability the same for Toronto neighborhoods with different education levels?**
 
-This question aims to identify how similarly the housing affordability crisis affects neighborhoods with different levels of education. Housing affordability is tied to general neighborhood well-being, because the percent of income spent on housing dictates how much is left for everything else. If housing-stress looks the same across neighborhoods with different education levels, that would challenge the common notion that education protects communities from housing unaffordability.
+This question aims to identify how similarly the housing affordability crisis affects neighborhoods with different levels of education. Housing affordability is tied to general neighborhood well-being, because the percent of income spent on housing dictates how much is left for everything else. If housing-stress looks similar across neighborhoods with different education levels, that would challenge the common notion that education protects communities from housing unaffordability.
 
 ## Q4: Variables & Approach
 
@@ -369,7 +369,7 @@ This question aims to identify how similarly the housing affordability crisis af
 
 - **`pct_bachelor_or_higher`**: Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables
 
-- `education_level`: neighborhoods are given Low, Medium, or High based on what tercile of **`pct_bachelor_or_higher`** the neighborhood falls in
+- `education_level`: neighborhoods are given `Low`, `Medium`, or `High` based on what tercile of **`pct_bachelor_or_higher`** the neighborhood falls in
 
 - By unaffordable housing, I mean when a household is spending 30% or more of their income on housing
 
@@ -421,7 +421,7 @@ Insights:
 
 - For renters, the graph suggests a relatively stronger positive correlation.
 
-- I can also add and interpret the linear coefficients here
+- Per the coefficients of the linear regression line, a 1% increase in higher education, the percent of renters with unaffordable housing is predicted to increase by about 0.267%. For owners, the predicted increase is about 0.095%.
 
 Limits:
 
@@ -432,7 +432,7 @@ Future Directions:
 
 - Further research is needed to find out whether better-educated neighborhoods, and especially the renters living within them, are hit harder by the housing unaffordability crisis.
 
-- Further research would be required to find the true reason behind this relationship (ex. Because renters are not living "within their means" in neighborhoods with higher education levels? Or does education level has a genuine effect on rental affordability?)
+- Further research would be required to find the true reason behind this relationship (ex. Is it because renters are not living "within their means" in neighborhoods with higher education levels? Or does education level has a genuine effect on rental affordability?)
 
 
 ## Overall Conclusion
