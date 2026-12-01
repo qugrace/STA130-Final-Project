@@ -1,6 +1,6 @@
 ---
-title: "Project Title"
-subtitle: "Project subtitle (if applicable)"
+title: "Education level and neighbourhood well-being in Toronto"
+subtitle: "How is the general level of education in Toronto neighbourhoods associated with business presence, employment, crime, and housing affordability?"
 author: "Yining Liu, Grace Qu, Sophia Salman, Baijun Ye | Group 109A"
 date: Nov. 23, 2026
 format:
@@ -41,22 +41,15 @@ out.width = "80%"
 ```{r load-data, echo=FALSE}
 ### Read in data
 
-
-# Theme: Education level and neighborhood well-being in Toronto - How does the general level of education in Toronto neighborhoods affect safety, economic prosperity, resident mental health, etc.?
-# RQ: What is the relationship between general education level and business presence in the neighborhoods?
-
 project_data <- read_csv("toronto_neighbourhoods_STA130.csv")
 
-project_data <- project_data |> mutate(uni_pct = pct_bachelors_only_25_64+ pct_other_abovebach_25_64 + pct_deg_medicine_25_64 + pct_masters_25_64 + pct_doctorate_25_64, 
-                                      total_business_per_km2 = (num_eating_establishments + num_takeout_food + num_personal_services + num_public_garages + num_sidewalk_cafes + num_laundromats + num_entertainment_venues) / neighbourhood_area_km2, 
-                                     pop_density = population / neighbourhood_area_km2, 
-                                     density_group = ifelse(pop_density >= median(pop_density, na.rm = TRUE),
+project_data <- project_data |> mutate(uni_pct = pct_bachelors_only_25_64+ pct_other_abovebach_25_64 + pct_deg_medicine_25_64 + pct_masters_25_64 + pct_doctorate_25_64, total_business_per_km2 = (num_eating_establishments + num_takeout_food + num_personal_services + num_public_garages + num_sidewalk_cafes + num_laundromats + num_entertainment_venues) / neighbourhood_area_km2, pop_density = population / neighbourhood_area_km2, density_group = ifelse(pop_density >= median(pop_density, na.rm = TRUE),
                            "Above Median Pop. Density",
                            "Below Median Pop. Density"))
 
 ```
 
-```{r}
+```{r, echo=FALSE}
 toronto <- read_csv("toronto_neighbourhoods_STA130.csv") |>
   mutate(
     pct_bachelor_or_higher =
@@ -66,32 +59,25 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv") |>
       pct_masters_25_64 +
       pct_doctorate_25_64
   )
-
-
 ```
 
 ## Introduction
 
-**Overall Theme:** \[State your unifying theme\]
+**Overall Theme:** Education level and neighbourhood well-being in Toronto - How is the level of education in Toronto’s neighbourhoods associated with business presence, employment, crime, and housing affordability?
 
-**Research Goal:** \[What are you investigating?\]
+**Research Goal:** This investigation explores how the general level of education in Toronto neighbourhoods relates to four different aspects of the neighbourhood’s well being: local business activity, employment, public safety, and housing affordability. Rather than assuming that education improves all four, we have examined each separately to see where the association is strong or weak, and where it runs in an unexpected direction.
 
-**Target Population:** \[Who/what is being studied?\]
+**Background:** Toronto Open Data publishes public data about 158 neighbourhoods on the city on the City of Toronto's Open Data Portal, that anyone can use. Some variables are based on the 2021 census, while the crime variables are from 2025.
 
-**Audience:** \[Who is this for?\]
+**Target Population:** Target population is the 158 neighbourhoods within the City of Toronto whose data was collected in the City of Toronto’s Open Data Portal.
 
-## Data Summary
+**Audience:** The main audience for our project would likely be the City of Toronto’s policymakers, although it is relevant to anyone interested in how education level relates to various socioeconomic aspects of neighbourhoods.
 
-**Key Variables:**
+Data: City of Toronto Open Data; 2021 Census
 
-- Variable 1: \[Description\]
-- Variable 2: \[Description\]
+## Question #1: \[Yining - University pursuit and neighbourhood business presence\]
 
-**Data Wrangling:**
-
-## Question #1: \[University pursuit and neighbourhood business presence\]
-
-**What is the relationship between the overall education level of residents and business presence in the neighborhoods?**
+**What is the relationship between the overall education level of residents and business presence in the neighbourhoods?**
 
 This question seeks to measure the economic impact of education on the neighbourhoods. Understanding this relationship could help city-planners make better decisions when planning commercial zones, infrastructure investment, etc.
 
@@ -107,7 +93,7 @@ This question seeks to measure the economic impact of education on the neighbour
 - total_business_per_km2: The amount of businesses per square kilometer in a neighbourhood. Eating establishments, takeout places, personal services, public garages, sidewalk cafes, laundromats, and entertainment venues are included in this calculation. This statistic will be referred to as "business density".
 - pop_density: This variable represents the population density in each neighbourhood, i.e. the average amount of residents per square kilometer. This statistic will be referred to as "population density".
 
-## Q1: Visualization - Figure 1
+## Q1: Visualization
 
 ```{r q1-plot}
 #Your plot code here 
@@ -124,36 +110,7 @@ facet_wrap(~density_group)
 population_plot
 ```
 
-## Q1: Visualization - Figure 2
-
-```{r}
-
-boxplots2 <- project_data |>
-  pivot_longer(
-    cols = c(has_entertainment, has_sidewalk_cafe),
-    names_to = "amenity_type",
-    values_to = "present"
-  ) |>
-  mutate(
-    amenity_type = recode(
-      amenity_type,
-      "has_entertainment" = "Entertainment Venues",
-      "has_sidewalk_cafe" = "Sidewalk Cafés"
-    )
-  ) |>
-  ggplot(aes(x = present, y = uni_pct, fill = present)) +
-  geom_boxplot(alpha = 0.85, show.legend = FALSE) +
-  facet_wrap(~ amenity_type) +
-  labs(
-    title = "Neighbourhood University Attainment by Business Amenity Presence",
-    x = "Amenity Present in Neighbourhood",
-    y = "Percentage of Residents with University Education"
-  ) +
-  theme_minimal()
-boxplots2
-```
-
-## Q1: Summary Table 1
+## Q1: Summary Table
 
 ```{r q1-table}
 #Your summary table here
@@ -169,38 +126,21 @@ combined_df <- bind_rows(dense_model, other_model)
 combined_df |> kable(caption = "Business Density and Education Summary by Group", booktabs = TRUE) |> kable_styling(latex_options = "scale_down") |> pack_rows("High Population Density", start_row = 1, end_row = 2) |> pack_rows("Low Population Density", start_row = 3, end_row = 4)
 
 
-
 ```
 
-## Q1: Summary Table 2
+## Q1: Analysis
 
-```{r}
-ent <- project_data |> group_by(has_entertainment) |> summarise(n = n(), average = mean(uni_pct), standard_deviation = sd(uni_pct), median = median(uni_pct))
-cafe <- project_data |> group_by(has_sidewalk_cafe) |> summarise(n = n(), average = mean(uni_pct), standard_deviation = sd(uni_pct), median = median(uni_pct))
+**Insights**: In neighbourhoods above Toronto's median population density, university attainment is positively associated with business density, increasing by an average of 3.81 businesses/km² per 1% rise in university-educated residents. In contrast, neighbourhoods below the median population density show a near-zero slope (0.06), indicating little to no relationship between education level and business density.
 
-bind_rows(
-  "Entertainment" = ent |> rename(Present = has_entertainment),
-  "Sidewalk Café" = cafe |> rename(Present = has_sidewalk_cafe),
-  .id = "Amenity"
-) |>
-  kable(digits = 1, caption = "Education Level by Amenity Presence", col.names = c("Business type", "Present", "Number of neighbourhoods", "Average education level", "SD of education level", "Median education level"), padding = 6, align = "ccccc") |> kable_styling(font_size = 9, latex_options = "hold_position") |>
-  column_spec(1, width = "2.2cm") |>
-  column_spec(3:6, width = "1.8cm")
-```
+**Limitation**: Only seven business types are tracked by the data - this excludes categories like clinics and retail stores, which could be common in neighbourhoods. Business presence is also affected by what is nearby: e.g. if there are schools nearby, it is reasonable to assume there would be more businesses for student consumption, but this is not tracked.
 
-## Q1: Insights
+**Continuation**: the analysis on business presence could be reinforced by tracking their revenue data and expanding the range of businesses in the data collected
 
-- In neighbourhoods with population density ranking in Toronto's top 50%, there is a relatively strong positive correlation between education level and business density. The linear regression suggests an increase of around 3.81 businesses per square kilometers on average with each additional percent of residents who receive university education.
+## Question #2: \[Baijun Ye - Education Level and Employment Rates in Toronto Neighbourhoods\]
 
-- This relationship is significantly weaker in neighbourhoods with population density ranking in Toronto's bottom 50%, the linear regression has a slope close to 0, indicating that education level has little effect on business density in these neighbourhoods.
+Is a higher level of educational attainment associated with higher employment rates across Toronto neighbourhoods?
 
-- The boxplots suggest that neighbourhoods with entertainment venues and sidewalk cafes generally have residents with higher education level than those which do not. Neighbourhoods with entertainment venues have an average of 7.7% more residents who received university education than those without, and this difference is 18.9% when comparing presence of sidewalk cafes.
-
-## Question #2: \[Baijun Ye - Education Level and Employment Rates in Toronto Neighborhoods\]
-
-Is a higher level of educational attainment associated with higher employment rates across Toronto neighborhoods?
-
-- This question identifies where lower education levels and lower employment rates occur together, helping the City of Toronto decide which neighborhoods need further assessment for job training and adult education services.
+- This question identifies where lower education levels and lower employment rates occur together, helping the City of Toronto decide which neighbourhoods need further assessment for job training and adult education services.
 
 ## Q2: Variables & Approach
 
@@ -213,11 +153,11 @@ Is a higher level of educational attainment associated with higher employment ra
 
 - **`pct_bachelor_or_higher`**: Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables.
 
-- **`education_group`**: Neighborhoods divided into four quartiles based on education level to compare employment rates.
+- **`education_group`**: Neighbourhoods divided into four quartiles based on education level to compare employment rates.
 
 ## Q2: Visualization
 
-```{r q1-plot}
+```{r q2-plot}
 #| echo: false
 #Your plot code here 
 toronto |>
@@ -235,7 +175,7 @@ toronto |>
 
 ## Q2: Summary Table
 
-```{r q1-table}
+```{r q2-table}
 #Your summary table here
 
 # Here is an example of a nicely formatted table, using the kable function
@@ -270,15 +210,15 @@ toronto |>
   kable(caption = "Employment Rate by Education Level")
 ```
 
-**Insights for Q1**
+**Insights for Q2**
 
-- **Positive Relationship:** Education level and employment rate show a strong positive association across Toronto's 158 neighborhoods (r = 0.68), suggesting that higher educational attainment is associated with better employment outcomes.
+- **Positive Relationship:** Education level and employment rate show a strong positive association across Toronto's 158 neighbourhoods (r = 0.68), suggesting that higher educational attainment is associated with better employment outcomes.
 
 ## Q2: Continuation
 
 - **Employment Differences:** Average employment rates increase across the four education groups (49.13%, 52.34%, 57.51%, and 61.23%). The highest education group has an employment rate 12.10 percentage points higher than the lowest group.
 
-- **Overall Finding:** Both the scatterplot and summary table suggest a strong positive association between educational attainment and employment rates across Toronto neighborhoods, although this relationship does not establish causation.
+- **Overall Finding:** Both the scatterplot and summary table suggest a strong positive association between educational attainment and employment rates across Toronto neighbourhoods, although this relationship does not establish causation.
 
 **Limitation:**
 
@@ -288,41 +228,157 @@ toronto |>
 
 - Future research could use multiple regression to account for factors such as age, income, and immigration status to better understand the relationship between education and employment.
 
-## Question #3: \[Name - Question Statement\]
+## Question #3: \[Sophia Salman - Education level and the profile of crime\]
+
+**Do neighbourhoods with higher education levels experience less crime, or a different kind of crime?**
+
+- **It tests the widely assumed assumption that "more educated neighbourhoods are safer," rather than confirming it.** If education is correlated with less of some crimes and more of others, a single safety conclusion would mislead residents and city planners.
+- **It informs targeted prevention.** Secure bicycle parking and vehicle anti-theft programs are different interventions, so knowing which crimes concentrate where helps the city direct prevention resources.
 
 ## Q3: Variables & Approach
 
+**Variables used:**
+
+- uni_pct, as defined in Q1
+- autotheft_rate_2025 and biketheft_rate_2025, the primary outcomes
+- breakenter_rate_2025, robbery_rate_2025, assault_rate_2025, for comparison
+- median_household_income, for a robustness check
+
+**New variables/groups defined:**
+
+- edu_group: the 158 neighbourhoods divided into three equal groups (terciles) of uni_pct (the percentage of residents with a bachelor's degree or higher), labelled Low, Medium and High education. Terciles were used rather than a median split so that a gradient across three levels could be observed. This gives 53, 52 and 53 neighbourhoods with median education levels of 32.3%, 48.6% and 68.2%.
+- income_group: neighbourhoods split at the median household income of \$84,500, used only to test whether the education pattern is better explained by income.
+
+```{r q3-wrangle}
+q3_data <- project_data |>
+  mutate(
+    edu_group = case_when(
+      uni_pct <  quantile(uni_pct, 1/3) ~ "Low education",
+      uni_pct <  quantile(uni_pct, 2/3) ~ "Medium education",
+      TRUE                              ~ "High education"
+    ),
+    edu_group = factor(
+      edu_group,
+      levels = c("Low education", "Medium education", "High education")
+    ),
+    income_group = ifelse(
+      median_household_income >= median(median_household_income, na.rm = TRUE),
+      "Above Median Income",
+      "Below Median Income"
+    )
+  )
+```
+
 ## Q3: Visualization
+
+```{r q3-plot, fig.width=8, fig.height=3, out.width="88%"}
+crime_plot <- q3_data |>
+  select(edu_group, autotheft_rate_2025, biketheft_rate_2025) |>
+  pivot_longer(
+    cols = c(autotheft_rate_2025, biketheft_rate_2025),
+    names_to = "crime_type",
+    values_to = "rate"
+  ) |>
+  mutate(
+    crime_type = recode(
+      crime_type,
+      "autotheft_rate_2025" = "Motor Vehicle Theft",
+      "biketheft_rate_2025" = "Bicycle Theft"
+    )
+  ) |>
+  ggplot(aes(x = edu_group, y = rate, fill = edu_group)) +
+  geom_boxplot(alpha = 0.85, show.legend = FALSE) +
+  facet_wrap(~ crime_type, scales = "free_y") +
+  labs(
+    title = "Opposing Education Gradients for Two Property Crimes",
+    x = "Neighbourhood Education Level",
+    y = "Crimes per 100,000 Residents"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 15, hjust = 1))
+
+crime_plot
+```
+
+\footnotesize
+
+- The two gradients run in **opposite directions**: as education rises, motor vehicle theft falls while bicycle theft rises.
+- Bicycle theft rates are missing for 11 neighbourhoods, so that panel uses 147. The y-axes are free because the two crimes occur at very different rates.
 
 ## Q3: Summary Table
 
+```{r q3-table}
+q3_data |>
+  group_by(edu_group) |>
+  summarise(
+    n          = n(),
+    med_edu    = median(uni_pct),
+    autotheft  = median(autotheft_rate_2025,  na.rm = TRUE),
+    biketheft  = median(biketheft_rate_2025,  na.rm = TRUE),
+    breakenter = median(breakenter_rate_2025, na.rm = TRUE),
+    robbery    = median(robbery_rate_2025,    na.rm = TRUE),
+    assault    = median(assault_rate_2025,    na.rm = TRUE)
+  ) |>
+  kable(
+    digits = 1,
+    caption = "Median Crime Rates per 100,000 Residents by Education Tercile",
+    col.names = c("Education level", "Neighbourhoods", "Median education level",
+                  "Motor vehicle theft", "Bicycle theft", "Break and enter",
+                  "Robbery", "Assault"),
+    align = "lccccccc",
+    booktabs = TRUE
+  ) |>
+  kable_styling(font_size = 7, latex_options = c("scale_down", "hold_position"))
+```
+
+\footnotesize
+
+- **Education is associated with the type of crime, not the amount.** Motor vehicle theft falls from 270 to 116 and robbery from 88 to 57, while bicycle theft rises from 16 to 66 and break and enter from 150 to 229. Assault (672 to 565) shows no clear pattern.
+- **This is not explained by income.** Within both income groups the bicycle theft gradient still rises (11.9 to 54.4 above median income; 23.2 to 72.9 below) and motor vehicle theft still falls (287.7 to 118.6; 258.0 to 89.6).
+- **Exposure is the likely mechanism.** Bicycle theft is more strongly associated with the share of bicycle commuters (0.67) and restaurant density (0.71) than with education (0.49): what differs may be mainly what there is to steal.
+
+## Q3: Limitations & Future Directions
+
+**Limitations:**
+
+- **Rates are per resident, not per potential target.** A neighbourhood with few cars will show a low motor vehicle theft rate regardless of how safe it is.
+- **Daytime population is not counted.** Downtown neighbourhoods host far more visitors than residents, which inflates every per-resident rate.
+- **Education and density are intertwined.** The most educated neighbourhoods are also the densest, so the two effects cannot be fully separated.
+- **The years do not match.** Education is from the 2021 Census while crime is from 2025.
+
+**Future Directions:**
+
+- Use denominators matched to each crime (per registered vehicle, per bicycle) rather than per resident.
+- Add daytime population estimates to separate resident risk from visitor volume.
+
 ## Question #4: \[Grace - Education and Rent/Housing Affordability\]
 
-**Is the share of renters and homeowners hit by housing unaffordability the same for Toronto neighborhoods with different education levels?**
+**Is the share of renters and homeowners hit by housing unaffordability the same for Toronto neighbourhoods with different education levels?**
 
-This question aims to identify how similarly the housing affordability crisis affects neighborhoods with different levels of education. Housing affordability is tied to general neighborhood well-being, because the percent of income spent on housing dictates how much is left for everything else. If housing-stress looks the same across neighborhoods with different education levels, that would challenge the common notion that education protects communities from housing unaffordability.
+This question aims to identify how similarly the housing affordability crisis affects neighbourhoods with different levels of education. Housing affordability is tied to general neighbourhood well-being, because the percent of income spent on housing dictates how much is left for everything else. If housing-stress looks similar across neighbourhoods with different education levels, that would challenge the common notion that education protects communities from housing unaffordability. This would be useful for city planners, so they know where to direct housing programs, and for those considering higher education with the goal of being able to afford housing.
 
 ## Q4: Variables & Approach
 
 **Variables used:**
 
-- **Education:** `pct_bachelors_only_25_64`, `pct_other_abovebach_25_64`, `pct_deg_medicine_25_64`, `pct_masters_25_64`, and `pct_doctorate_25_64`
-- **Housing and Cost of Living:** `pct_renters_30plus_shelter`, `pct_owners_30plus_shelter`
+- **Education:** Percentage of residents (25–64 years) with **a bachelor's degree**; **above a bachelor's degree** but excluding master's degrees, medicine degrees, and doctorates; with **a medicine degree**; with a **master's degree**; and with **a doctorate**
+- **Housing and Cost of Living:** Percentage of **tenant** and **owner** households spending 30% or more of their household income on shelter
 
 **New variables/groups defined:**
 
-- **`pct_bachelor_or_higher`**: Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables
+- **% Residents with higher education degrees:** Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables
 
-- `education_level`: neighborhoods are given Low, Medium, or High based on what tercile of **`pct_bachelor_or_higher`** the neighborhood falls in
+- **Education level:** neighbourhoods are given "Low", "Medium", or "High" based on what tercile the percentage of residents with higher education falls in
 
-- By unaffordable housing, I mean when a household is spending 30% or more of their income on housing
+- **"Unaffordable housing":** when a household is spending 30% or more of their income on housing
 
 ## Q4: Visualization
 
-Fig 4:
+Fig 4: Association between neighbourhood education and housing affordability
 
 ```{r q4-plot}
 #| echo: false
+#| fig-height: 2.8
 
 toronto |>
   ggplot(aes(x = pct_bachelor_or_higher)) +
@@ -332,7 +388,8 @@ toronto |>
   geom_point(aes(y = pct_owners_30plus_shelter, color = "Owners")) +
   geom_smooth(aes(y = pct_owners_30plus_shelter, color = "Owners"),
               method = "lm", se = FALSE) +
-  labs(x="percent of neighborhood residents with bachelor degree or higher", y="percent households with unaffordable housing", color = "housing type")
+  labs(x="Residents with bachelor degree or higher (%)", y="Households with \n unaffordable housing (%)", color = "Household Type") + theme(axis.title = element_text(size = 10))
+
 
 
 
@@ -343,69 +400,55 @@ toronto |>
 ```{r q4-table}
 
 #| echo: false
+#| fig-height: 2.0
+
 
 toronto |> mutate(education_tercile = ntile(pct_bachelor_or_higher, 3),
                   education_level = case_when(education_tercile == 1 ~ "Low",
                                               education_tercile == 2 ~ "Medium",
                                               education_tercile == 3 ~ "High")) |> 
-  group_by(education_level) |> summarize(number_of_neighborhoods = n(), 
+  group_by(education_level) |> summarize(number_of_neighbourhoods = n(), 
                                 mean_pct_bachelor_or_higher = mean(pct_bachelor_or_higher),
                                 mean_pct_renters_unaffordable = mean(pct_renters_30plus_shelter),
                                 mean_pct_owners_unafforable = mean(pct_owners_30plus_shelter)) |> arrange(mean_pct_bachelor_or_higher) |> kable(digits=1, 
-                                                                                                                                                caption = "Housing Affordability based on Education Levels of Neighborhoods", 
-                                                                                                                                                col.names = c("Education Level", "Number of Neighborhoods", "Average Percent of Residents with Bachelor's Degree or Higher", "Percent of Renters with Unaffordable Housing", "Percent of Owners with Unaffordable Housing")) 
+                                                                                                                                                caption = "Housing Affordability based on Education Levels of Neighbourhoods", 
+                                                                                                                                                col.names = c("Education Level", "Neighbourhoods", "Avg % of Residents with Bachelor's Degree or Higher", "% Renters with Unaffordable Housing", "% Owners with Unaffordable Housing")) 
  
+
+renter_slope <- coef(lm(pct_renters_30plus_shelter ~ pct_bachelor_or_higher, data = toronto))[2]
+owner_slope  <- coef(lm(pct_owners_30plus_shelter  ~ pct_bachelor_or_higher, data = toronto))[2]
+tibble(housing_type = c("Renters", "Owners"), slope = c(renter_slope, owner_slope)) |> 
+  kable(digits = 3,
+      caption = "Linear Regression Coefficients",
+      col.names = c("Household Type", "Slope of Line"))
 ```
 
-## Q4: Continuation
+Insight:
 
-Insights:
+- The association is not the same for renter and owners. For owners, the graph suggests a very weak, slightly positive linear correlation. For renters, the graph suggests a relatively stronger positive correlation.
 
-- For owners, the graph suggests a very weak, slightly positive linear correlation.
+- Per the coefficients of the linear regression line, for a 1% increase in higher education, the average percent of renter households with unaffordable housing across Toronto is predicted to increase by about 0.267%. For owners, the predicted increase is about 0.095%.
 
-- For renters, the graph suggests a relatively stronger positive correlation.
+## Q4: Limits and Future Directions
 
-- I can also add and interpret the linear coefficients here
-
-Limits:
-
-- Although more education is often associated with higher income levels, this investigation does not take into account income levels, since unaffordability is measured as a proportion of income
-- Correlation does not equal causation
-
-Future Directions:
-
-- Further research is needed to find out whether better-educated neighborhoods, and especially the renters living within them, are hit harder by the housing unaffordability crisis.
-
-- Further research would be required to find the true reason behind this relationship (ex. Because renters are not living "within their means" in neighborhoods with higher education levels? Or does education level has a genuine effect on rental affordability?)
-
-## Overall Limitations
-
-It is optional to include this as a stand-alone section at the end, you could also choose to discuss this at the end of each research question
-
-**Data Limitations:**
-
-**Future Directions:**
-
-- \[How these could be addressed\]
+- **Not accounting for income:** Although more education is often associated with higher income levels, this investigation does not take into account income level. **Fix:** Add income as a factor with multiple linear regression to account for how income affects the association.
+- **Neighbourhood-level, not household-level:** The data only gives one average per neighbourhood, so we do not know how unaffordability is distributed between each household. **Fix:** Collect household-level data
+- **30% Cut-Off:** This puts a household who is spending 31% of income on shelter in the same bin as a household who is spending 90% of income on shelter. Thus, it does not consider the degree of unaffordability that households face. **Fix:** Degree of impact could be measured by income level and the severity of the shelter cost burden. This is needed to find out the degree to which neighbourhoods, and especially the renters, are truly impacted by the housing unaffordability crisis.
 
 ## Overall Conclusion
 
 **Key Findings:**
 
-- \[Finding 1 related to theme\]
-- \[Finding 2 related to theme\]
-- \[Finding 3 related to theme\]
+- There is a positive association between residents with university degrees (%) and the density of businesses, in neighbourhoods with high population density
+- Neighbourhoods with higher education levels generally have higher employment rates (r=0.68), with a 12.10 percentage-point gap between the highest and lowest education groups
+- Education is more closely associated with the type of crime in a neighbourhood than the amount; motor vehicle theft falls sharply as education rises, while bicycle theft and break and enter rises.
+- The association between education level and housing affordability is different between renters and owners. There is a weak, slightly positive linear correlation between residents with a bachelor’s or higher (%), and homeowners with unaffordable housing (%). There is a stronger, positive linear correlation between residents with a bachelor’s or higher (%) and renters with unaffordable housing (%).
 
-**Connection to Theme:**
+## Connection to Theme
 
-\[How findings relate back to unifying theme\]
-
-## References & Acknowledgements (if applicable)
+Across the four questions, education is associated with neighbourhood outcomes, yet not always in the expected direction. It is associated with employment most strongly and consistently, although its link to business activity holds only in dense neighbourhoods. In public safety, it is associated with the type of crime moreso than the amount, as average motor vehicle theft falls and bicycle theft rises as education increases. A common thread runs through these results; highly educated neighbourhoods are concentrated in the central, dense, and walkable parts of Toronto. Several insights we obtained appear to follow from that density too, rather than from education alone.
 
 **References:**
 
-- \[Citation 1, if applicable\]
-
-**Acknowledgements:**
-
-- \[Any acknowledgements, if applicable\]
+- City of Toronto. *Toronto Open Data Portal* (neighbourhood-level datasets, compiled for STA130, University of Toronto, Fall 2026). Census variables from Statistics Canada, *2021 Census of Population*. <https://open.toronto.ca>
+- Claude (Anthropic) and Gemini were used to assist project formatting and integration between Github and RStudio
