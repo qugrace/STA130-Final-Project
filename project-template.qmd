@@ -159,14 +159,15 @@ Is a higher level of educational attainment associated with higher employment ra
 
 **Variables used:**
 
--   **Employment:** `employment_rate` (percentage of residents aged 15+ who are employed).
--   **Education:** `pct_bachelors_only_25_64`, `pct_other_abovebach_25_64`, `pct_deg_medicine_25_64`, `pct_masters_25_64`, and `pct_doctorate_25_64`.
+-   **Employment Rate:** Percentage of residents aged 15 or older who are employed.
+
+-   **Education Level:** Percentage of residents aged 25–64 whose highest qualification is a bachelor's degree or higher.
 
 **New variables/groups defined:**
 
--   **`pct_bachelor_or_higher`**: Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables.
+-   **Higher Education Percentage:** Calculated by combining five education categories, including bachelor's, master's, doctoral, and other advanced degrees or qualifications.
 
--   **`education_group`**: Neighbourhoods divided into four quartiles based on education level to compare employment rates.
+-   **Education Groups:** The 158 neighborhoods were divided into four groups based on education level, from lowest to highest, to compare average employment rates.
 
 ## Q2: Visualization
 
@@ -198,29 +199,47 @@ toronto |>
   mutate(
     education_group = ntile(pct_bachelor_or_higher, 4),
     education_group = case_when(
-      education_group == 1 ~ "Lowest Education",
-      education_group == 2 ~ "Lower-Middle Education",
-      education_group == 3 ~ "Upper-Middle Education",
-      education_group == 4 ~ "Highest Education"
+      education_group == 1 ~ "Lowest",
+      education_group == 2 ~ "Lower-Middle",
+      education_group == 3 ~ "Upper-Middle",
+      education_group == 4 ~ "Highest"
     ),
     education_group = factor(
       education_group,
       levels = c(
-        "Lowest Education",
-        "Lower-Middle Education",
-        "Upper-Middle Education",
-        "Highest Education"
+        "Lowest",
+        "Lower-Middle",
+        "Upper-Middle",
+        "Highest"
       )
     )
   ) |>
   group_by(education_group) |>
   summarise(
     n = n(),
-    avg_education = round(mean(pct_bachelor_or_higher), 2),
-    avg_employment = round(mean(employment_rate), 2),
+    avg_education = round(
+      mean(pct_bachelor_or_higher), 2
+    ),
+    avg_employment = round(
+      mean(employment_rate), 2
+    ),
     .groups = "drop"
   ) |>
-  kable(caption = "Employment Rate by Education Level")
+  kable(
+    caption = "Average Education and Employment Rates by Education Group",
+    col.names = c(
+      "Education Group",
+      "Neighbourhoods",
+      "Higher Education (%)",
+      "Employment Rate (%)"
+    ),
+    align = c("l", "r", "r", "r"),
+    booktabs = TRUE
+  ) |>
+  kable_styling(
+    latex_options = "scale_down",
+    font_size = 10
+  )
 ```
 
 **Insights for Q2**
@@ -231,15 +250,15 @@ toronto |>
 
 -   **Employment Differences:** Average employment rates increase across the four education groups (49.13%, 52.34%, 57.51%, and 61.23%). The highest education group has an employment rate 12.10 percentage points higher than the lowest group.
 
--   **Overall Finding:** Both the scatterplot and summary table suggest a strong positive association between educational attainment and employment rates across Toronto neighbourhoods, although this relationship does not establish causation.
+-   **Overall Finding:** Both the scatterplot and summary table show a consistent positive relationship between education and employment
 
 **Limitation:**
 
--   This analysis shows association rather than causation, and differences in age distribution and socioeconomic conditions may also influence employment rates.
+-   Education levels are measured among residents aged 25–64, while employment rates include residents aged 15 and older; differences in age distribution may affect the observed relationship.
 
 **Future Directions:**
 
--   Future research could use multiple regression to account for factors such as age, income, and immigration status to better understand the relationship between education and employment.
+-   Future research could compare education and employment within the same age group and use multiple regression to account for income and other socioeconomic factors.
 
 ## Question #3: \[Sophia Salman - Education level and the profile of crime\]
 
