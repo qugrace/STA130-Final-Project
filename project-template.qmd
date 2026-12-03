@@ -264,7 +264,7 @@ toronto |>
 
 **Do neighbourhoods with higher education levels experience less crime, or a different kind of crime?**
 
-**Why the City of Toronto would care:** crime prevention is physical and local - secure bicycle parking, lighting and vehicle anti-theft programs are installed street by street. If education tracks the *type* of crime rather than the amount, ranking neighbourhoods by a single crime score would send the wrong resources to the wrong places.
+**Why the City of Toronto would care:** crime prevention is physical and local - secure bicycle parking, lighting and vehicle anti-theft programs are installed street by street. If education level is associated with the *type* of crime rather than the amount, ranking neighbourhoods by a single crime score would send the wrong resources to the wrong places.
 
 **Variables used:** the percentage of residents aged 25-64 holding a bachelor's degree or above (education level, defined in Q1); reported motor vehicle thefts, bicycle thefts, break and enters, robberies and assaults in 2025, each per 100,000 residents; and median household income.
 
@@ -311,7 +311,7 @@ crime_plot <- q3_data |>
   geom_boxplot(alpha = 0.85, show.legend = FALSE) +
   facet_wrap(~ crime_type, scales = "free_y") +
   labs(
-    title = "Two property crimes move in opposite directions as education rises",
+    title = "Two property crimes show opposite patterns across education levels",
     x = "Neighbourhood education level",
     y = "Crimes per 100,000 residents"
   ) +
@@ -321,10 +321,10 @@ crime_plot <- q3_data |>
 crime_plot
 ```
 
-\footnotesize *\*Figure 3.\*\* Reported thefts per 100,000 residents in 2025, by neighbourhood education tercile. Bicycle theft is missing for 11 neighbourhoods; the panels use different vertical scales.
+\footnotesize **Figure 3.** Reported thefts per 100,000 residents in 2025, by neighbourhood education tercile. Bicycle theft is missing for 11 neighbourhoods; the panels use different vertical scales.
 
 -   **Vehicle theft separates the groups almost completely** - the boxes barely overlap, and every Low-education neighbourhood sits above the High group's middle value.
--   **Bicycle theft rises in the opposite direction, but far less tidily** - the High group's box is stretched wide with a long tail, while Low-education neighbourhoods are tightly packed.
+-   **Bicycle theft runs the opposite way, but far less tidily** - the High group's box is stretched wide with a long tail, while Low-education neighbourhoods are tightly packed.
 
 ## Q3: Summary Table
 
@@ -352,9 +352,9 @@ q3_data |>
 
 \footnotesize
 
--   **Education predicts the kind of crime, not the amount.** Vehicle theft and robbery fall as education rises; bicycle theft and break and enter rise.
--   **Assault is the exception.** The three groups overlap almost entirely, so this data shows no clear link between education and violent crime.
--   **Income does not explain it.** Splitting neighbourhoods by income first, the same two gradients still appear in both halves.
+-   **Education level is associated with the kind of crime, not the amount.** More educated neighbourhoods have lower vehicle theft and robbery rates, and higher bicycle theft and break and enter rates.
+-   **Assault is the exception.** The three groups overlap almost entirely, so these data show no clear association between education level and violent crime.
+-   **Income does not account for the pattern.** Splitting neighbourhoods by income first, the same two gradients still appear in both halves.
 
 ## Q3: Limitations & Future Directions
 
@@ -370,6 +370,7 @@ q3_data |>
 
 -   Count thefts per registered vehicle and per bicycle owned, rather than per resident.
 -   Use daytime population estimates so downtown neighbourhoods are compared fairly.
+
 
 ## Question #4: \[Grace - Education and Rent/Housing Affordability\]
 
