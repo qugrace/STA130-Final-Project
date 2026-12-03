@@ -264,11 +264,23 @@ toronto |>
 
 **Do neighbourhoods with higher education levels experience less crime, or a different kind of crime?**
 
-**Why the City of Toronto would care:** crime prevention is physical and local - secure bicycle parking, lighting and vehicle anti-theft programs are installed street by street. If education level is associated with the *type* of crime rather than the amount, ranking neighbourhoods by a single crime score would send the wrong resources to the wrong places.
+**Relevance to the City of Toronto:**
 
-**Variables used:** the percentage of residents aged 25-64 holding a bachelor's degree or above (education level, defined in Q1); reported motor vehicle thefts, bicycle thefts, break and enters, robberies and assaults in 2025, each per 100,000 residents; and median household income.
+-   Crime prevention is physical and local: secure bike parking, lighting and vehicle anti-theft programs are installed street by street.
+-   If education level is tied to the *type* of crime, ranking neighbourhoods by a single crime score sends the wrong resources to the wrong places.
 
-**New groups defined:** the 158 neighbourhoods were sorted by education level and split into three equal groups - Low (53 neighbourhoods, median 32%), Medium (52, median 49%) and High (53, median 68%) - so that a gradient could be seen rather than a single contrast. Neighbourhoods were also split at the median household income of \$84,500 to check whether income explains the pattern.
+## Q3: Variables & Approach
+
+**Variables used:**
+
+-   **Education level:** % of residents aged 25-64 with a bachelor's degree or above (as defined in Q1)
+-   **Crime, 2025:** motor vehicle theft, bicycle theft, break and enter, robbery, assault - each per 100,000 residents
+-   **Median household income**
+
+**New groups defined:**
+
+-   **Education terciles:** the 158 neighbourhoods split into three equal groups - Low, Medium, High (53 / 52 / 53; median education 32% / 49% / 68%). Three groups rather than two, so a gradient is visible.
+-   **Income groups:** split at the median household income (\$84,500), to test whether income accounts for the pattern.
 
 ```{r q3-wrangle}
 q3_data <- project_data |>
@@ -292,7 +304,7 @@ q3_data <- project_data |>
 
 ## Q3: Visualization
 
-```{r q3-plot, fig.width=8, fig.height=3.4, out.width="92%"}
+```{r q3-plot, fig.width=8, fig.height=3.3, out.width="94%"}
 crime_plot <- q3_data |>
   select(edu_group, autotheft_rate_2025, biketheft_rate_2025) |>
   pivot_longer(
@@ -321,10 +333,10 @@ crime_plot <- q3_data |>
 crime_plot
 ```
 
-\footnotesize **Figure 3.** Reported thefts per 100,000 residents in 2025, by neighbourhood education tercile. Bicycle theft is missing for 11 neighbourhoods; the panels use different vertical scales.
+\footnotesize **Figure 3.** Thefts per 100,000 residents, 2025, by education tercile. Bicycle theft missing for 11 neighbourhoods. The panels use different vertical scales.
 
--   **Vehicle theft separates the groups almost completely** - the boxes barely overlap, and every Low-education neighbourhood sits above the High group's middle value.
--   **Bicycle theft runs the opposite way, but far less tidily** - the High group's box is stretched wide with a long tail, while Low-education neighbourhoods are tightly packed.
+-   **Vehicle theft:** the boxes barely overlap - the groups separate almost completely.
+-   **Bicycle theft:** runs the opposite way, but far more spread out at the top.
 
 ## Q3: Summary Table
 
@@ -352,24 +364,26 @@ q3_data |>
 
 \footnotesize
 
--   **Education level is associated with the kind of crime, not the amount.** More educated neighbourhoods have lower vehicle theft and robbery rates, and higher bicycle theft and break and enter rates.
--   **Assault is the exception.** The three groups overlap almost entirely, so these data show no clear association between education level and violent crime.
--   **Income does not account for the pattern.** Splitting neighbourhoods by income first, the same two gradients still appear in both halves.
+-   **The kind of crime differs, not the amount.** Where education is high: lower vehicle theft and robbery, higher bicycle theft and break and enter.
+-   **Assault is the exception.** The three groups overlap almost entirely - no clear association.
+-   **Not income.** Both patterns still hold within each income half.
 
 ## Q3: Limitations & Future Directions
 
+\footnotesize
+
 **Limitations:**
 
--   **A neighbourhood with few cars cannot have many car thefts.** Rates are counted per resident, not per vehicle, so part of the vehicle theft gradient may simply reflect that downtown households own fewer cars. The same applies in reverse to bicycles.
--   **Downtown rates are inflated by people who do not live there.** Neighbourhoods like Yonge-Bay Corridor and Kensington-Chinatown host large daytime populations, but the denominator counts only residents.
--   **Education cannot be separated from density here.** The most educated neighbourhoods are also the densest and most central, so this analysis cannot say which of the two is doing the work.
--   **One value looks wrong.** Mimico-Queensway reports 4,209 assaults per 100,000, nearly three times the next highest, which suggests a recording error rather than a real difference.
--   **These are associations between neighbourhoods, not causes, and not statements about individuals.** Nothing here shows that education changes crime, or that educated residents are the ones whose bicycles are stolen.
+-   **Rates are per resident, not per target.** A neighbourhood with few cars cannot have many car thefts.
+-   **Daytime population is not counted.** Downtown neighbourhoods host far more visitors than residents.
+-   **Education and density cannot be separated here.** The most educated neighbourhoods are also the densest.
+-   **One value looks wrong.** Mimico-Queensway reports 4,209 assaults per 100,000 - three times the next highest.
+-   **These are associations between neighbourhoods** - not causes, and not claims about individuals.
 
 **Future Directions:**
 
--   Count thefts per registered vehicle and per bicycle owned, rather than per resident.
--   Use daytime population estimates so downtown neighbourhoods are compared fairly.
+-   Count thefts per registered vehicle and per bicycle, not per resident.
+-   Use daytime population estimates for fairer downtown comparisons.
 
 
 ## Question #4: \[Grace - Education and Rent/Housing Affordability\]
