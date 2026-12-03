@@ -121,7 +121,6 @@ project_data |>
   ) |>
   group_by(density_group) |>
   summarise(
-    n = n(),
     med_edu = median(uni_pct, na.rm = TRUE),
     med_biz = median(total_business_per_km2, na.rm = TRUE),
     mean_biz = mean(total_business_per_km2, na.rm = TRUE),
@@ -133,7 +132,7 @@ project_data |>
     digits = 2,
     booktabs = TRUE,
     align = "lccccccc",
-    col.names = c("Number of neighbourhoods","Population Density Group", "Median Edu (%)", 
+    col.names = c("Population Density Group", "Median Edu (%)", 
                   "Median Biz", "Mean Biz", "Intercept", "Slope"),
     caption = "Summary Statistics and Linear Regression Estimates for Education Level (Edu) and Business Density (Biz) by Population Density"
   ) |>
