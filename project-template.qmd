@@ -65,33 +65,31 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv") |>
 
 **Overall Theme:** Education level and neighbourhood well-being in Toronto - How is the level of education in Toronto’s neighbourhoods associated with business presence, employment, crime, and housing affordability?
 
-**Research Goal:** This investigation explores how the general level of education in Toronto neighbourhoods relates to four different aspects of the neighbourhood’s well being: local business activity, employment, public safety, and housing affordability. Rather than assuming that education improves all four, we have examined each separately to see where the association is strong or weak, and where it runs in an unexpected direction.
+**Research Goal:** This investigation explores how the general level of education in Toronto neighbourhoods relates to four different aspects of the neighbourhood’s well-being. We sought to measure the association between education and each aspect, if any.
 
-**Background:** Toronto Open Data publishes public data about 158 neighbourhoods on the city on the City of Toronto's Open Data Portal, that anyone can use. Some variables are based on the 2021 census, while the crime variables are from 2025.
+**Background:** We used data on 158 neighbourhoods from the City of Toronto's Open Data Portal. It is released by a program called Toronto Open Data that shares free, public city data for anyone to use.
 
-**Target Population:** Target population is the 158 neighbourhoods within the City of Toronto whose data was collected in the City of Toronto’s Open Data Portal.
+**Target Population:** Target population is the 158 neighbourhoods within the City of Toronto whose data was recorded on the City of Toronto’s Open Data Portal.
 
-**Audience:** The main audience for our project would likely be the City of Toronto’s policymakers, although it is relevant to anyone interested in how education level relates to various socioeconomic aspects of neighbourhoods.
-
-Data: City of Toronto Open Data; 2021 Census
+**Audience:** The main audience would be the Toronto’s policymakers, but is useful to anyone interested in how education level relates to various aspects of neighbourhoods.
 
 ## Question #1: \[Yining - University pursuit and neighbourhood business presence\]
 
 **What is the relationship between the overall education level of residents and business presence in the neighbourhoods?**
 
-This question seeks to measure the economic impact of education on the neighbourhoods. Understanding this relationship could help city-planners make better decisions when planning commercial zones, infrastructure investment, etc.
+This question seeks to measure the relationship between education and commercial habitat in Toronto neighbourhoods; it connects to the theme because business presence can be considered an important aspect of neighbourhood well-being, since it could reflect the residents' consuming power and therefore quality of life. Understanding this relationship could help city-planners make better decisions when planning commercial zones, infrastructure investment, etc.
 
 ## Q1: Variables & Approach
 
 **Variables used:**
 
-- neighbourhood_area_km2, population, all education characteristics, all business and restaurant variables
+-   neighbourhood area, population, all education characteristics, all business and restaurant variables
 
 **New variables/groups defined:**
 
-- uni_pct: The percentage of residents who completed university education at a level of bachelors and above in a neighbourhood. This statistic will be referred to as "education level".
-- total_business_per_km2: The amount of businesses per square kilometer in a neighbourhood. Eating establishments, takeout places, personal services, public garages, sidewalk cafes, laundromats, and entertainment venues are included in this calculation. This statistic will be referred to as "business density".
-- pop_density: This variable represents the population density in each neighbourhood, i.e. the average amount of residents per square kilometer. This statistic will be referred to as "population density".
+-   Education level: The percentage of residents who completed university education at a level of bachelors and above in a neighbourhood.
+-   Business density: The amount of businesses per square kilometer in a neighbourhood. Eating establishments, takeout places, personal services, public garages, sidewalk cafes, laundromats, and entertainment venues are included in this calculation.
+-   Population density: This variable represents the population density in each neighbourhood, i.e. the average amount of residents per square kilometer.
 
 ## Q1: Visualization
 
@@ -102,9 +100,9 @@ population_plot <- project_data |> ggplot(aes(x = uni_pct, y = total_business_pe
   geom_point(alpha = 0.5) + 
   geom_smooth(method="lm", se=FALSE) +
   labs(title = "Business density vs. education level in Toronto neighbourhoods",
-  x = "Percentage of residents who received university education",
+  x = "Percentage of residents who received bachelor's degree or higher",
   y = "Amount of businesses per square kilometer") +
-facet_wrap(~density_group)
+facet_wrap(~density_group) + theme(legend.position = "none")
 
 
 population_plot
@@ -115,45 +113,60 @@ population_plot
 ```{r q1-table}
 #Your summary table here
 
-dense_data <- project_data |> filter(pop_density >= median(pop_density, na.rm = TRUE))
-dense_model <- lm(total_business_per_km2 ~ uni_pct, data=dense_data) |> tidy() |> select(term, estimate) 
-
-other_data <- project_data |> filter(pop_density < median(pop_density, na.rm = TRUE))
-other_model <- lm(total_business_per_km2 ~ uni_pct, data=other_data) |> tidy() |> select(term, estimate) 
-
-combined_df <- bind_rows(dense_model, other_model)
-
-combined_df |> kable(caption = "Business Density and Education Summary by Group", booktabs = TRUE) |> kable_styling(latex_options = "scale_down") |> pack_rows("High Population Density", start_row = 1, end_row = 2) |> pack_rows("Low Population Density", start_row = 3, end_row = 4)
-
+project_data |>
+  mutate(
+    density_group = ifelse(pop_density >= median(pop_density, na.rm = TRUE),
+                           "Above Median Pop. Density",
+                           "Below Median Pop. Density")
+  ) |>
+  group_by(density_group) |>
+  summarise(
+    n = n(),
+    med_edu = median(uni_pct, na.rm = TRUE),
+    med_biz = median(total_business_per_km2, na.rm = TRUE),
+    mean_biz = mean(total_business_per_km2, na.rm = TRUE),
+    intercept = coef(lm(total_business_per_km2 ~ uni_pct))[1],
+    slope = coef(lm(total_business_per_km2 ~ uni_pct))[2],
+    .groups = "drop"
+  ) |>
+  kable(
+    digits = 2,
+    booktabs = TRUE,
+    align = "lccccccc",
+    col.names = c("Number of neighbourhoods","Population Density Group", "Median Edu (%)", 
+                  "Median Biz", "Mean Biz", "Intercept", "Slope"),
+    caption = "Summary Statistics and Linear Regression Estimates for Education Level (Edu) and Business Density (Biz) by Population Density"
+  ) |>
+  kable_styling(font_size = 8, latex_options = "hold_position")
 
 ```
 
 ## Q1: Analysis
 
-**Insights**: In neighbourhoods above Toronto's median population density, university attainment is positively associated with business density, increasing by an average of 3.81 businesses/km² per 1% rise in university-educated residents. In contrast, neighbourhoods below the median population density show a near-zero slope (0.06), indicating little to no relationship between education level and business density.
+**Insights**: In neighbourhoods above Toronto's median population density, business density is heavily right-skewed (mean 100.43 vs. median 58.31) and rises strongly with university attainment by **3.81 businesses/km²** per 1% increase. In contrast, neighbourhoods below the median show much lower, tightly clustered business density (median 20.89) and a near-zero slope (**0.06**), indicating minimal relationship with education level.
 
 **Limitation**: Only seven business types are tracked by the data - this excludes categories like clinics and retail stores, which could be common in neighbourhoods. Business presence is also affected by what is nearby: e.g. if there are schools nearby, it is reasonable to assume there would be more businesses for student consumption, but this is not tracked.
 
-**Continuation**: the analysis on business presence could be reinforced by tracking their revenue data and expanding the range of businesses in the data collected
+**Continuation**: The analysis on business presence could be reinforced by tracking their revenue data and expanding the range of businesses in the data collected.
 
 ## Question #2: \[Baijun Ye - Education Level and Employment Rates in Toronto Neighbourhoods\]
 
 Is a higher level of educational attainment associated with higher employment rates across Toronto neighbourhoods?
 
-- This question identifies where lower education levels and lower employment rates occur together, helping the City of Toronto decide which neighbourhoods need further assessment for job training and adult education services.
+-   This question identifies where lower education levels and lower employment rates occur together, helping the City of Toronto decide which neighbourhoods need further assessment for job training and adult education services.
 
 ## Q2: Variables & Approach
 
 **Variables used:**
 
-- **Employment:** `employment_rate` (percentage of residents aged 15+ who are employed).
-- **Education:** `pct_bachelors_only_25_64`, `pct_other_abovebach_25_64`, `pct_deg_medicine_25_64`, `pct_masters_25_64`, and `pct_doctorate_25_64`.
+-   **Employment:** `employment_rate` (percentage of residents aged 15+ who are employed).
+-   **Education:** `pct_bachelors_only_25_64`, `pct_other_abovebach_25_64`, `pct_deg_medicine_25_64`, `pct_masters_25_64`, and `pct_doctorate_25_64`.
 
 **New variables/groups defined:**
 
-- **`pct_bachelor_or_higher`**: Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables.
+-   **`pct_bachelor_or_higher`**: Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables.
 
-- **`education_group`**: Neighbourhoods divided into four quartiles based on education level to compare employment rates.
+-   **`education_group`**: Neighbourhoods divided into four quartiles based on education level to compare employment rates.
 
 ## Q2: Visualization
 
@@ -212,21 +225,21 @@ toronto |>
 
 **Insights for Q2**
 
-- **Positive Relationship:** Education level and employment rate show a strong positive association across Toronto's 158 neighbourhoods (r = 0.68), suggesting that higher educational attainment is associated with better employment outcomes.
+-   **Positive Relationship:** Education level and employment rate show a strong positive association across Toronto's 158 neighbourhoods (r = 0.68), suggesting that higher educational attainment is associated with better employment outcomes.
 
 ## Q2: Continuation
 
-- **Employment Differences:** Average employment rates increase across the four education groups (49.13%, 52.34%, 57.51%, and 61.23%). The highest education group has an employment rate 12.10 percentage points higher than the lowest group.
+-   **Employment Differences:** Average employment rates increase across the four education groups (49.13%, 52.34%, 57.51%, and 61.23%). The highest education group has an employment rate 12.10 percentage points higher than the lowest group.
 
-- **Overall Finding:** Both the scatterplot and summary table suggest a strong positive association between educational attainment and employment rates across Toronto neighbourhoods, although this relationship does not establish causation.
+-   **Overall Finding:** Both the scatterplot and summary table suggest a strong positive association between educational attainment and employment rates across Toronto neighbourhoods, although this relationship does not establish causation.
 
 **Limitation:**
 
-- This analysis shows association rather than causation, and differences in age distribution and socioeconomic conditions may also influence employment rates.
+-   This analysis shows association rather than causation, and differences in age distribution and socioeconomic conditions may also influence employment rates.
 
 **Future Directions:**
 
-- Future research could use multiple regression to account for factors such as age, income, and immigration status to better understand the relationship between education and employment.
+-   Future research could use multiple regression to account for factors such as age, income, and immigration status to better understand the relationship between education and employment.
 
 ## Question #3: \[Sophia Salman - Education level and the profile of crime\]
 
@@ -289,7 +302,7 @@ crime_plot <- q3_data |>
 crime_plot
 ```
 
-\footnotesize **Figure 3.** Reported thefts per 100,000 residents in 2025, by neighbourhood education tercile. Bicycle theft is missing for 11 neighbourhoods; the panels use different vertical scales.
+\footnotesize *\*Figure 3.\*\* Reported thefts per 100,000 residents in 2025, by neighbourhood education tercile. Bicycle theft is missing for 11 neighbourhoods; the panels use different vertical scales.
 
 -   **Vehicle theft separates the groups almost completely** - the boxes barely overlap, and every Low-education neighbourhood sits above the High group's middle value.
 -   **Bicycle theft rises in the opposite direction, but far less tidily** - the High group's box is stretched wide with a long tail, while Low-education neighbourhoods are tightly packed.
@@ -349,16 +362,16 @@ This question aims to identify how similarly the housing affordability crisis af
 
 **Variables used:**
 
-- **Education:** Percentage of residents (25–64 years) with **a bachelor's degree**; **above a bachelor's degree** but excluding master's degrees, medicine degrees, and doctorates; with **a medicine degree**; with a **master's degree**; and with **a doctorate**
-- **Housing and Cost of Living:** Percentage of **tenant** and **owner** households spending 30% or more of their household income on shelter
+-   **Education:** Percentage of residents (25–64 years) with **a bachelor's degree**; **above a bachelor's degree** but excluding master's degrees, medicine degrees, and doctorates; with **a medicine degree**; with a **master's degree**; and with **a doctorate**
+-   **Housing and Cost of Living:** Percentage of **tenant** and **owner** households spending 30% or more of their household income on shelter
 
 **New variables/groups defined:**
 
-- **% Residents with higher education degrees:** Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables
+-   **% Residents with higher education degrees:** Percentage of residents aged 25–64 with a bachelor's degree or higher, calculated by combining five education variables
 
-- **Education level:** neighbourhoods are given "Low", "Medium", or "High" based on what tercile the percentage of residents with higher education falls in
+-   **Education level:** neighbourhoods are given "Low", "Medium", or "High" based on what tercile the percentage of residents with higher education falls in
 
-- **"Unaffordable housing":** when a household is spending 30% or more of their income on housing
+-   **"Unaffordable housing":** when a household is spending 30% or more of their income on housing
 
 ## Q4: Visualization
 
@@ -413,24 +426,24 @@ tibble(housing_type = c("Renters", "Owners"), slope = c(renter_slope, owner_slop
 
 Insight:
 
-- The association is not the same for renter and owners. For owners, the graph suggests a very weak, slightly positive linear correlation. For renters, the graph suggests a relatively stronger positive correlation.
+-   The association is not the same for renter and owners. For owners, the graph suggests a very weak, slightly positive linear correlation. For renters, the graph suggests a relatively stronger positive correlation.
 
-- Per the coefficients of the linear regression line, for a 1% increase in higher education, the average percent of renter households with unaffordable housing across Toronto is predicted to increase by about 0.267%. For owners, the predicted increase is about 0.095%.
+-   Per the coefficients of the linear regression line, for a 1% increase in higher education, the average percent of renter households with unaffordable housing across Toronto is predicted to increase by about 0.267%. For owners, the predicted increase is about 0.095%.
 
 ## Q4: Limits and Future Directions
 
-- **Not accounting for income:** Although more education is often associated with higher income levels, this investigation does not take into account income level. **Fix:** Add income as a factor with multiple linear regression to account for how income affects the association.
-- **Neighbourhood-level, not household-level:** The data only gives one average per neighbourhood, so we do not know how unaffordability is distributed between each household. **Fix:** Collect household-level data
-- **30% Cut-Off:** This puts a household who is spending 31% of income on shelter in the same bin as a household who is spending 90% of income on shelter. Thus, it does not consider the degree of unaffordability that households face. **Fix:** Degree of impact could be measured by income level and the severity of the shelter cost burden. This is needed to find out the degree to which neighbourhoods, and especially the renters, are truly impacted by the housing unaffordability crisis.
+-   **Not accounting for income:** Although more education is often associated with higher income levels, this investigation does not take into account income level. **Fix:** Add income as a factor with multiple linear regression to account for how income affects the association.
+-   **Neighbourhood-level, not household-level:** The data only gives one average per neighbourhood, so we do not know how unaffordability is distributed between each household. **Fix:** Collect household-level data
+-   **30% Cut-Off:** This puts a household who is spending 31% of income on shelter in the same bin as a household who is spending 90% of income on shelter. Thus, it does not consider the degree of unaffordability that households face. **Fix:** Degree of impact could be measured by income level and the severity of the shelter cost burden. This is needed to find out the degree to which neighbourhoods, and especially the renters, are truly impacted by the housing unaffordability crisis.
 
 ## Overall Conclusion
 
 **Key Findings:**
 
-- There is a positive association between residents with university degrees (%) and the density of businesses, in neighbourhoods with high population density
-- Neighbourhoods with higher education levels generally have higher employment rates (r=0.68), with a 12.10 percentage-point gap between the highest and lowest education groups
-- Education is more closely associated with the type of crime in a neighbourhood than the amount; motor vehicle theft falls sharply as education rises, while bicycle theft and break and enter rises.
-- The association between education level and housing affordability is different between renters and owners. There is a weak, slightly positive linear correlation between residents with a bachelor’s or higher (%), and homeowners with unaffordable housing (%). There is a stronger, positive linear correlation between residents with a bachelor’s or higher (%) and renters with unaffordable housing (%).
+-   There is a positive association between residents with university degrees (%) and the density of businesses, in neighbourhoods with high population density
+-   Neighbourhoods with higher education levels generally have higher employment rates (r=0.68), with a 12.10 percentage-point gap between the highest and lowest education groups
+-   Education is more closely associated with the type of crime in a neighbourhood than the amount; motor vehicle theft falls sharply as education rises, while bicycle theft and break and enter rises.
+-   The association between education level and housing affordability is different between renters and owners. There is a weak, slightly positive linear correlation between residents with a bachelor’s or higher (%), and homeowners with unaffordable housing (%). There is a stronger, positive linear correlation between residents with a bachelor’s or higher (%) and renters with unaffordable housing (%).
 
 ## Connection to Theme
 
@@ -438,5 +451,5 @@ Across the four questions, education is associated with neighbourhood outcomes, 
 
 **References:**
 
-- City of Toronto. *Toronto Open Data Portal* (neighbourhood-level datasets, compiled for STA130, University of Toronto, Fall 2026). Census variables from Statistics Canada, *2021 Census of Population*. <https://open.toronto.ca>
-- Claude (Anthropic) and Gemini were used to assist project formatting and integration between Github and RStudio
+-   City of Toronto. *Toronto Open Data Portal* (neighbourhood-level datasets, compiled for STA130, University of Toronto, Fall 2026). Census variables from Statistics Canada, *2021 Census of Population*. <https://open.toronto.ca>
+-   Claude (Anthropic) and Gemini were used to assist project formatting and integration between Github and RStudio
