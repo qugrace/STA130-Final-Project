@@ -462,12 +462,12 @@ Insight:
 
 -   There is a positive association between residents with university degrees (%) and the density of businesses, in neighbourhoods with high population density
 -   Neighbourhoods with higher education levels generally have higher employment rates (r=0.68), with a 12.10 percentage-point gap between the highest and lowest education groups
--   Education is more closely associated with the type of crime in a neighbourhood than the amount; motor vehicle theft falls sharply as education rises, while bicycle theft and break and enter rises.
+-   Education level is more closely associated with the type of crime in a neighbourhood than the amount: more educated neighbourhoods have markedly lower motor vehicle theft, and higher bicycle theft and break and enter.
 -   The association between education level and housing affordability is different between renters and owners. There is a weak, slightly positive linear correlation between residents with a bachelor’s or higher (%), and homeowners with unaffordable housing (%). There is a stronger, positive linear correlation between residents with a bachelor’s or higher (%) and renters with unaffordable housing (%).
 
 ## Connection to Theme
 
-Across the four questions, education is associated with neighbourhood outcomes, yet not always in the expected direction. It is associated with employment most strongly and consistently, although its link to business activity holds only in dense neighbourhoods. In public safety, it is associated with the type of crime moreso than the amount, as average motor vehicle theft falls and bicycle theft rises as education increases. A common thread runs through these results; highly educated neighbourhoods are concentrated in the central, dense, and walkable parts of Toronto. Several insights we obtained appear to follow from that density too, rather than from education alone.
+Across the four questions, education is associated with neighbourhood outcomes, yet not always in the expected direction. It is associated with employment most strongly and consistently, although its link to business activity holds only in dense neighbourhoods. In public safety, it is associated with the type of crime more than the amount: more educated neighbourhoods have markedly lower motor vehicle theft and higher bicycle theft. A common thread runs through these results; highly educated neighbourhoods are concentrated in the central, dense, and walkable parts of Toronto. Several insights we obtained appear to follow from that density too, rather than from education alone.
 
 **References:**
 
