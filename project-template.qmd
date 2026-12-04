@@ -265,21 +265,21 @@ toronto |>
 
 **Relevance to the City of Toronto:**
 
-- Crime prevention is physical and local: secure bike parking, lighting and vehicle anti-theft programs are installed street by street.
-- If education level is tied to the *type* of crime, ranking neighbourhoods by a single crime score sends the wrong resources to the wrong places.
+-   Crime prevention is physical and local: secure bike parking, lighting and vehicle anti-theft programs are installed street by street.
+-   If education level is tied to the *type* of crime, ranking neighbourhoods by a single crime score sends the wrong resources to the wrong places.
 
 ## Q3: Variables & Approach
 
 **Variables used:**
 
-- **Education level:** % of residents aged 25-64 with a bachelor's degree or above (as defined in Q1)
-- **Crime, 2025:** motor vehicle theft, bicycle theft, break and enter, robbery, assault - each per 100,000 residents
-- **Median household income**
+-   **Education level:** % of residents aged 25-64 with a bachelor's degree or above (as defined in Q1)
+-   **Crime, 2025:** motor vehicle theft, bicycle theft, break and enter, robbery, assault - each per 100,000 residents
+-   **Median household income**
 
 **New groups defined:**
 
-- **Education terciles:** the 158 neighbourhoods split into three equal groups - Low, Medium, High (53 / 52 / 53; median education 32% / 49% / 68%). Three groups rather than two, so a gradient is visible.
-- **Income groups:** split at the median household income (\$84,500), to test whether income accounts for the pattern.
+-   **Education terciles:** the 158 neighbourhoods split into three equal groups - Low, Medium, High (53 / 52 / 53; median education 32% / 49% / 68%). Three groups rather than two, so a gradient is visible.
+-   **Income groups:** split at the median household income (\$84,500), to test whether income accounts for the pattern.
 
 ```{r q3-wrangle}
 q3_data <- project_data |>
@@ -303,7 +303,7 @@ q3_data <- project_data |>
 
 ## Q3: Visualization
 
-```{r q3-plot, fig.width=8, fig.height=2.7, out.width="86%"}
+```{r q3-plot, fig.width=8, fig.height=2.6, out.width="84%"}
 crime_plot <- q3_data |>
   select(edu_group, autotheft_rate_2025, biketheft_rate_2025) |>
   pivot_longer(
@@ -316,6 +316,10 @@ crime_plot <- q3_data |>
       crime_type,
       "autotheft_rate_2025" = "Motor Vehicle Theft",
       "biketheft_rate_2025" = "Bicycle Theft"
+    ),
+    crime_type = factor(
+      crime_type,
+      levels = c("Motor Vehicle Theft", "Bicycle Theft")
     )
   ) |>
   ggplot(aes(x = edu_group, y = rate, fill = edu_group)) +
@@ -336,8 +340,8 @@ crime_plot
 
 **Figure 3.** Thefts per 100,000 residents, 2025. Bicycle theft missing for 11 neighbourhoods; panels use different scales.
 
-- **Vehicle theft:** boxes barely overlap - the groups separate almost completely.
-- **Bicycle theft:** the opposite way, but far more spread out.
+-   **Vehicle theft:** boxes barely overlap - the groups separate almost completely.
+-   **Bicycle theft:** the opposite way, but far more spread out.
 
 ## Q3: Summary Table
 
@@ -366,9 +370,9 @@ q3_data |>
 
 \scriptsize
 
-- **A different kind of crime, not less of it.** Where education is high: lower vehicle theft and robbery, higher bicycle theft and break-ins.
-- **Assault is the exception** - the three groups overlap almost entirely.
-- **Not income** - both patterns hold within each income half.
+-   **A different kind of crime, not less of it.** Where education is high: lower vehicle theft and robbery, higher bicycle theft and break-ins.
+-   **Assault is the exception** - the three groups overlap almost entirely.
+-   **Not income** - both patterns hold within each income half.
 
 ## Q3: Limitations & Future Directions
 
@@ -376,22 +380,16 @@ q3_data |>
 
 **Limitations:**
 
-- **Rates are per resident, not per target.** A neighbourhood with few cars cannot have many car thefts.
-- **Daytime population is not counted.** Downtown neighbourhoods host far more visitors than residents.
-- **Education and density cannot be separated here.** The most educated neighbourhoods are also the densest.
-- **One value looks wrong.** Mimico-Queensway reports 4,209 assaults per 100,000 - three times the next highest.
-- **These are associations between neighbourhoods** - not causes, and not claims about individuals.
+-   **Rates are per resident, not per target.** A neighbourhood with few cars cannot have many car thefts.
+-   **Daytime population is not counted.** Downtown neighbourhoods host far more visitors than residents.
+-   **Education and density cannot be separated here.** The most educated neighbourhoods are also the densest.
+-   **One value looks wrong.** Mimico-Queensway reports 4,209 assaults per 100,000 - three times the next highest.
+-   **These are associations between neighbourhoods** - not causes, and not claims about individuals.
 
 **Future Directions:**
 
-- Count thefts per registered vehicle and per bicycle, not per resident.
-- Use daytime population estimates for fairer downtown comparisons.
-
-## Question #4: \[Grace - Education and Rent/Housing Affordability\]
-
-**Is the share of renters and homeowners hit by housing unaffordability the same for Toronto neighbourhoods with different education levels?**
-
-This question aims to identify how similarly the housing affordability crisis affects neighbourhoods with different levels of education. Housing affordability is tied to general neighbourhood well-being, because the percent of income spent on housing dictates how much is left for everything else. If housing-stress looks similar across neighbourhoods with different education levels, that would challenge the common notion that education protects communities from housing unaffordability. This would be useful for city planners, so they know where to direct housing programs, and for those considering higher education with the goal of being able to afford housing.
+-   Count thefts per registered vehicle and per bicycle, not per resident.
+-   Use daytime population estimates for fairer downtown comparisons.
 
 ## Q4: Variables & Approach
 
