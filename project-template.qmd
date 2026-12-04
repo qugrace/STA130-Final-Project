@@ -2,7 +2,7 @@
 title: "Education level and neighbourhood well-being in Toronto"
 subtitle: "How is the general level of education in Toronto neighbourhoods associated with business presence, employment, crime, and housing affordability?"
 author: "Yining Liu, Grace Qu, Sophia Salman, Baijun Ye | Group 109A"
-date: Nov. 23, 2026
+date: Dec 4, 2026
 format:
   beamer:
     theme: Madrid
@@ -303,7 +303,7 @@ q3_data <- project_data |>
 
 ## Q3: Visualization
 
-```{r q3-plot, fig.width=8, fig.height=3.3, out.width="94%"}
+```{r q3-plot, fig.width=8, fig.height=2.7, out.width="86%"}
 crime_plot <- q3_data |>
   select(edu_group, autotheft_rate_2025, biketheft_rate_2025) |>
   pivot_longer(
@@ -332,10 +332,12 @@ crime_plot <- q3_data |>
 crime_plot
 ```
 
-\footnotesize **Figure 3.** Thefts per 100,000 residents, 2025, by education tercile. Bicycle theft missing for 11 neighbourhoods. The panels use different vertical scales.
+\scriptsize
 
--   **Vehicle theft:** the boxes barely overlap - the groups separate almost completely.
--   **Bicycle theft:** runs the opposite way, but far more spread out at the top.
+**Figure 3.** Thefts per 100,000 residents, 2025. Bicycle theft missing for 11 neighbourhoods; panels use different scales.
+
+-   **Vehicle theft:** boxes barely overlap - the groups separate almost completely.
+-   **Bicycle theft:** the opposite way, but far more spread out.
 
 ## Q3: Summary Table
 
@@ -352,24 +354,25 @@ q3_data |>
   ) |>
   kable(
     digits = 0,
-    caption = "Typical crime rates per 100,000 residents, by education level",
-    col.names = c("Education level", "Neighbourhoods", "Vehicle theft",
-                  "Bicycle theft", "Break & enter", "Robbery", "Assault"),
+    caption = "Median crimes per 100,000 residents, by education level",
+    col.names = c("Education", "N", "Vehicle theft", "Bicycle theft",
+                  "Break-in", "Robbery", "Assault"),
     align = "lcccccc",
     booktabs = TRUE
   ) |>
-  kable_styling(font_size = 10, latex_options = "hold_position")
+  kable_styling(font_size = 9,
+                latex_options = c("scale_down", "hold_position"))
 ```
 
-\footnotesize
+\scriptsize
 
--   **The kind of crime differs, not the amount.** Where education is high: lower vehicle theft and robbery, higher bicycle theft and break and enter.
--   **Assault is the exception.** The three groups overlap almost entirely - no clear association.
--   **Not income.** Both patterns still hold within each income half.
+-   **A different kind of crime, not less of it.** Where education is high: lower vehicle theft and robbery, higher bicycle theft and break-ins.
+-   **Assault is the exception** - the three groups overlap almost entirely.
+-   **Not income** - both patterns hold within each income half.
 
 ## Q3: Limitations & Future Directions
 
-\footnotesize
+\scriptsize
 
 **Limitations:**
 
@@ -475,18 +478,15 @@ Limits and Future Directions:
 
 ## Overall Conclusion
 
-**Key Findings:**
+\footnotesize
 
--   There is a positive association between residents with university degrees (%) and the density of businesses, in neighbourhoods with high population density
--   Neighbourhoods with higher education levels generally have higher employment rates (r=0.68), with a 12.10 percentage-point gap between the highest and lowest education groups
--   Education level is more closely associated with the type of crime in a neighbourhood than the amount: more educated neighbourhoods have markedly lower motor vehicle theft, and higher bicycle theft and break and enter.
--   The association between education level and housing affordability is different between renters and owners. There is a weak, slightly positive linear correlation between residents with a bachelor’s or higher (%), and homeowners with unaffordable housing (%). There is a stronger, positive linear correlation between residents with a bachelor’s or higher (%) and renters with unaffordable housing (%).
+**One takeaway per question:**
 
-## Connection to Theme
+-   **Businesses (Q1):** education tracks business density only in the denser half of the city - in the less dense half, no relationship.
+-   **Employment (Q2):** the strongest association in the project (r = 0.68), a 12-point gap across education quarters.
+-   **Crime (Q3):** the *kind* of crime differs, not the amount - lower vehicle theft, higher bicycle theft.
+-   **Housing (Q4):** more educated neighbourhoods have *more* renters in unaffordable housing, not fewer.
 
-Across the four questions, education is associated with neighbourhood outcomes, yet not always in the expected direction. It is associated with employment most strongly and consistently, although its link to business activity holds only in dense neighbourhoods. In public safety, it is associated with the type of crime more than the amount: more educated neighbourhoods have markedly lower motor vehicle theft and higher bicycle theft. A common thread runs through these results; highly educated neighbourhoods are concentrated in the central, dense, and walkable parts of Toronto. Several insights we obtained appear to follow from that density too, rather than from education alone.
+**Connection to the theme:** education is associated with neighbourhood outcomes, but rarely in the direction the theme assumes. The common thread is that Toronto's most educated neighbourhoods are also its densest and most central, several of these results appear to follow from that density as much as from education itself. Education alone is not a reliable indicator of how well a neighbourhood is doing.
 
-**References:**
-
--   City of Toronto. *Toronto Open Data Portal* (neighbourhood-level datasets, compiled for STA130, University of Toronto, Fall 2026). Census variables from Statistics Canada, *2021 Census of Population*. <https://open.toronto.ca>
--   Claude (Anthropic) and Gemini were used to assist project formatting and integration between Github and RStudio
+**References:** City of Toronto, *Open Data Portal*; Statistics Canada, *2021 Census of Population*. Compiled for STA130, Fall 2026. <https://open.toronto.ca>
