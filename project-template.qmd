@@ -479,13 +479,13 @@ Limits and Future Directions:
 
 \footnotesize
 
-**One takeaway per question:**
-
 - **Businesses (Q1):** education tracks business density only in the denser half of the city - in the less dense half, no relationship.
 - **Employment (Q2):** the strongest association in the project (r = 0.68), a 12-point gap across education quarters.
 - **Crime (Q3):** the *kind* of crime differs, not the amount - lower vehicle theft, higher bicycle theft.
-- **Housing (Q4):** more educated neighbourhoods have *more* renters in unaffordable housing, not fewer.
+- **Housing (Q4):** renters' unaffordability rises from 34% to 44% from the lowest to the highest education group, while owners' stays near 24–27%.
 
-**Connection to the theme:** education is associated with neighbourhood outcomes, but rarely in the direction the theme assumes. The common thread is that Toronto's most educated neighbourhoods are also its densest and most central, several of these results appear to follow from that density as much as from education itself. Education alone is not a reliable indicator of how well a neighbourhood is doing.
+**Connection to the theme:** Education level alone cannot give us a full picture of neighbourhood well-being. Our data suggests that more educated neighbourhoods do better on employment, but they aren't safer overall (the type of crime changes) and they aren't more affordable, especially for renters. The shared caveat is that these are neighbourhood-level associations, and density and income are not accounted for.
 
 **References:** City of Toronto, *Open Data Portal*; Statistics Canada, *2021 Census of Population*. Compiled for STA130, Fall 2026. <https://open.toronto.ca>
+
+Claude (Anthropic) and Gemini were used to assist project formatting and integration between Github and RStudio.
