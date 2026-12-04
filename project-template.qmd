@@ -142,7 +142,7 @@ project_data |>
 
 ## Q1: Analysis
 
-**Insights**: In neighbourhoods above Toronto's median population density, business density is heavily right-skewed (mean 100.43 vs. median 58.31) and rises strongly with university attainment by **3.81 businesses/km²** per 1% increase. In contrast, neighbourhoods below the median show much lower, tightly clustered business density (median 20.89) and a near-zero slope (**0.06**), indicating minimal relationship with education level.
+**Insights**: In neighbourhoods above Toronto's median population density, business density is heavily right-skewed (mean 102.50 vs. median 56.44) and rises strongly with university attainment by **3.81 businesses/km²** per 1% increase. In contrast, neighbourhoods below the median show much lower, tightly clustered business density (median 19.45) and a near-zero slope (**0.06**), indicating minimal relationship with education level.
 
 **Limitation**: Only seven business types are tracked by the data - this excludes categories like clinics and retail stores, which could be common in neighbourhoods. Business presence is also affected by what is nearby: e.g. if there are schools nearby, it is reasonable to assume there would be more businesses for student consumption, but this is not tracked.
 
@@ -398,6 +398,7 @@ q3_data |>
 This question aims to identify how similarly the housing affordability crisis affects neighbourhoods with different levels of education. Housing affordability is tied to general neighbourhood well-being, because the percent of income spent on housing dictates how much is left for everything else. If housing-stress looks similar across neighbourhoods with different education levels, that would challenge the common notion that education protects communities from housing unaffordability. This would be useful for city planners, so they know where to direct housing programs, and for those considering higher education with the goal of being able to afford housing.
 
 ## Q4: Variables & Approach
+\footnotesize
 
 **Variables used:**
 
