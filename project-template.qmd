@@ -463,6 +463,7 @@ tibble(housing_type = c("Renters", "Owners"), slope = c(renter_slope, owner_slop
 
 
 ## Q4: Continuation
+\scriptsize
 
 Insight:
 
