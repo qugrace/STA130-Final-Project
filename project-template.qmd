@@ -457,17 +457,21 @@ tibble(housing_type = c("Renters", "Owners"), slope = c(renter_slope, owner_slop
       col.names = c("Household Type", "Slope of Line"))
 ```
 
+
+
+## Q4: Continuation
+
 Insight:
 
--   The association is not the same for renter and owners. For owners, the graph suggests a very weak, slightly positive linear correlation. For renters, the graph suggests a relatively stronger positive correlation.
+-   **Associations:** Not the same for renter and owners. Owners = very weak, slightly positive linear correlation. Renters = relatively stronger, positive linear correlation.
 
--   Per the coefficients of the linear regression line, for a 1% increase in higher education, the average percent of renter households with unaffordable housing across Toronto is predicted to increase by about 0.267%. For owners, the predicted increase is about 0.095%.
+-   **Coefficient Interpretation:** For a 1% increase in % residents with higher education, average percent of renter households with unaffordable housing within a neighborhood is predicted to increase by ~0.267%. For owners, the predicted increase is ~0.095%.
 
-## Q4: Limits and Future Directions
+Limits and Future Directions:
 
--   **Not accounting for income:** Although more education is often associated with higher income levels, this investigation does not take into account income level. **Fix:** Add income as a factor with multiple linear regression to account for how income affects the association.
+-   **Not accounting for income** More education is often associated with higher income levels; this investigation does not take into account income level. **Fix:** Add income as a predictor with multiple linear regression
 -   **Neighbourhood-level, not household-level:** The data only gives one average per neighbourhood, so we do not know how unaffordability is distributed between each household. **Fix:** Collect household-level data
--   **30% Cut-Off:** This puts a household who is spending 31% of income on shelter in the same bin as a household who is spending 90% of income on shelter. Thus, it does not consider the degree of unaffordability that households face. **Fix:** Degree of impact could be measured by income level and the severity of the shelter cost burden. This is needed to find out the degree to which neighbourhoods, and especially the renters, are truly impacted by the housing unaffordability crisis.
+-   **30% Cut-Off:** Does not consider the degree of unaffordability that households face. **Fix:** Degree of impact could be measured by income level and the severity of the shelter cost burden. 
 
 ## Overall Conclusion
 
