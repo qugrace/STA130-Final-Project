@@ -391,6 +391,12 @@ q3_data |>
 -   Count thefts per registered vehicle and per bicycle, not per resident.
 -   Use daytime population estimates for fairer downtown comparisons.
 
+## Question #4: \[Grace - Education and Rent/Housing Affordability\]
+
+**Is the share of renters and homeowners hit by housing unaffordability the same for Toronto neighbourhoods with different education levels?**
+
+This question aims to identify how similarly the housing affordability crisis affects neighbourhoods with different levels of education. Housing affordability is tied to general neighbourhood well-being, because the percent of income spent on housing dictates how much is left for everything else. If housing-stress looks similar across neighbourhoods with different education levels, that would challenge the common notion that education protects communities from housing unaffordability. This would be useful for city planners, so they know where to direct housing programs, and for those considering higher education with the goal of being able to afford housing.
+
 ## Q4: Variables & Approach
 
 **Variables used:**
