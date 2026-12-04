@@ -152,7 +152,7 @@ project_data |>
 
 Is a higher level of educational attainment associated with higher employment rates across Toronto neighbourhoods?
 
-- This question identifies where lower education levels and lower employment rates occur together, helping the City of Toronto decide which neighbourhoods need further assessment for job training and adult education services.
+-   This question seeks to examine the relationship between education levels and employment rates in Toronto neighborhoods; it connects to the theme because employment is an important aspect of neighborhood well-being, as it reflects residents' economic opportunities and financial stability. Understanding this relationship could help city planners identify neighbourhoods that may benefit from additional job training, adult education, and employment support programs.
 
 ## Q2: Variables & Approach
 
